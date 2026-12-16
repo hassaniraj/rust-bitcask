@@ -38,7 +38,10 @@ fn public_api_exercises_put_get_delete_and_merge() {
 
     db.put(b"language", b"Rust").unwrap();
     db.put(b"language", b"Rust 2024 edition").unwrap();
-    assert_eq!(db.get(b"language").unwrap(), Some(b"Rust 2024 edition".to_vec()));
+    assert_eq!(
+        db.get(b"language").unwrap(),
+        Some(b"Rust 2024 edition".to_vec())
+    );
     assert!(db.delete(b"language").unwrap());
     assert_eq!(db.get(b"language").unwrap(), None);
     db.merge().unwrap();

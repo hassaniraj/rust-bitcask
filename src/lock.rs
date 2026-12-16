@@ -44,13 +44,21 @@ mod platform {
         let operation = (if exclusive { LOCK_EX } else { LOCK_SH }) | LOCK_NB;
         // SAFETY: flock only observes the valid file descriptor for the duration of this call.
         let result = unsafe { flock(file.as_raw_fd(), operation) };
-        if result == 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
+        if result == 0 {
+            Ok(())
+        } else {
+            Err(io::Error::last_os_error())
+        }
     }
 
     pub(super) fn unlock(file: &File) -> io::Result<()> {
         // SAFETY: flock only observes the valid file descriptor for the duration of this call.
         let result = unsafe { flock(file.as_raw_fd(), LOCK_UN) };
-        if result == 0 { Ok(()) } else { Err(io::Error::last_os_error()) }
+        if result == 0 {
+            Ok(())
+        } else {
+            Err(io::Error::last_os_error())
+        }
     }
 }
 

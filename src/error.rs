@@ -22,11 +22,23 @@ impl fmt::Display for Error {
         match self {
             Self::Io(err) => write!(f, "I/O error: {err}"),
             Self::InvalidArgument(message) => write!(f, "invalid argument: {message}"),
-            Self::Corruption { path, offset, reason } => {
-                write!(f, "corrupt data in {} at byte {offset}: {reason}", path.display())
+            Self::Corruption {
+                path,
+                offset,
+                reason,
+            } => {
+                write!(
+                    f,
+                    "corrupt data in {} at byte {offset}: {reason}",
+                    path.display()
+                )
             }
             Self::Locked(path) => {
-                write!(f, "database is already open for writing: {}", path.display())
+                write!(
+                    f,
+                    "database is already open for writing: {}",
+                    path.display()
+                )
             }
             Self::ReadOnly => write!(f, "database was opened in read-only mode"),
             Self::LockPoisoned => write!(f, "database lock was poisoned by a panicking thread"),
