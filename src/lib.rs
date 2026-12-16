@@ -156,7 +156,7 @@ mod tests {
         let dir = TestDir::new();
         let db = Bitcask::open_with_options(dir.path(), small_options()).unwrap();
         for index in 0..20 {
-            db.put(format!("key-{index:02}").as_bytes(), &vec![index as u8; 40])
+            db.put(format!("key-{index:02}").as_bytes(), &[index as u8; 40])
                 .unwrap();
         }
         for index in 0..10 {
