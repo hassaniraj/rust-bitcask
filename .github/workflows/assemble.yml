@@ -1,0 +1,53 @@
+name: Assemble Bitcask sources
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  assemble:
+    if: github.event.head_commit.message == 'chore: upload Bitcask bootstrap payload'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Reconstruct and verify source payloads
+        run: python3 .github/scripts/assemble.py
+      - name: Format Rust sources
+        run: |
+          cargo fmt --all
+          cargo fmt --all -- --check
+      - name: Run tests
+        id: tests
+        continue-on-error: true
+        run: cargo test --all-targets
+      - name: Run Clippy
+        id: clippy
+        continue-on-error: true
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Commit complete source tree and dispatch CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          CLIPPY_OUTCOME: ${{ steps.clippy.outcome }}
+        run: |
+          rm -rf .bootstrap .github/scripts/assemble.py .github/workflows/assemble.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: implement Rust Bitcask storage engine"
+          git push origin HEAD:main
+          curl --fail-with-body -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/hassaniraj/rust-bitcask/actions/workflows/ci.yml/dispatches \
+            -d '{"ref":"main"}'
+          echo "Tests: $TEST_OUTCOME; Clippy: $CLIPPY_OUTCOME"
+          test "$TEST_OUTCOME" = "success" && test "$CLIPPY_OUTCOME" = "success"
