@@ -704,7 +704,7 @@ fn build_outputs(
     Ok(outputs)
 }
 
-fn cleanup_outputs(dir: &Path, outputs: &[PendingOutput]) {
+fn cleanup_outputs(_dir: &Path, outputs: &[PendingOutput]) {
     for output in outputs {
         for path in [
             &output.data_tmp,
@@ -787,7 +787,7 @@ fn scan_data_file(
         .write(repair_tail)
         .open(path)?;
     let mut offset = 0_u64;
-    let mut file_len = file.metadata()?.len();
+    let file_len = file.metadata()?.len();
     loop {
         match decode_record(&mut file, path, offset, file_len, options)? {
             DecodeResult::Eof => break,
