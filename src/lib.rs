@@ -405,11 +405,11 @@ mod tests {
         let db = Bitcask::open_with_options(dir.path(), small_options()).unwrap();
 
         db.put(b"target", b"old").unwrap();
-        db.put(b"filler-1", &vec![1; 100]).unwrap();
+        db.put(b"filler-1", &[1; 100]).unwrap();
         db.put(b"target", b"newest").unwrap();
-        db.put(b"filler-2", &vec![2; 100]).unwrap();
+        db.put(b"filler-2", &[2; 100]).unwrap();
         assert!(db.delete(b"target").unwrap());
-        db.put(b"filler-3", &vec![3; 100]).unwrap();
+        db.put(b"filler-3", &[3; 100]).unwrap();
 
         assert!(db.stats().unwrap().data_file_count >= 4);
         db.merge().unwrap();
@@ -426,7 +426,7 @@ mod tests {
         {
             let db = Bitcask::open_with_options(dir.path(), small_options()).unwrap();
             db.put(b"first", b"value-1").unwrap();
-            db.put(b"second", &vec![9; 150]).unwrap();
+            db.put(b"second", &[9; 150]).unwrap();
             db.sync().unwrap();
         }
 
