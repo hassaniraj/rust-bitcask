@@ -1,33 +1,27 @@
 # Verification report
 
-## Scope
+## CI result
 
-This report describes checks performed while preparing this repository. It does not claim a successful Rust build.
+The repository was validated on GitHub Actions on 2026-12-16 (UTC), on the `main` branch.
 
-## Checks completed in the authoring environment
+Workflow run: [Rust CI #7](https://github.com/hassaniraj/rust-bitcask/actions/runs/49743564107)
 
-- `Cargo.toml` parsed successfully with Python's TOML parser.
-- A lexical delimiter scan found balanced braces, brackets, and parentheses in every `.rs` file.
-- Source and test files were reviewed for the main data-path invariants: append-only writes, sequence-based last-write-wins ordering, tombstone handling, active-tail repair, checksum validation, hint fallback, manifest-gated merge cleanup, and write blocking after ambiguous maintenance failures.
-- No third-party Rust dependencies are required.
+- `cargo fmt --all -- --check`: passed.
+- `cargo test --all-targets`: passed — 16 library unit tests and 1 integration test, with 0 failures.
+- `cargo clippy --all-targets --all-features -- -D warnings`: passed.
+- CI Rust toolchain: `rustc 1.100.1`.
 
-These are source-level checks only. They are not substitutes for Rust type checking or execution.
+The successful run followed cleanup of strict Clippy findings in the test fixtures, database helpers, and record validation logic. Earlier failed attempts are superseded by the successful run linked above.
 
-## Checks blocked
+## Source review scope
 
-The environment did not contain `rustc`, `cargo`, `rustfmt`, or `clippy-driver`. An attempt to reach the Rust distribution host also failed because DNS/network access was unavailable. Consequently, none of the following commands has been run here:
+The implementation was reviewed for the main data-path invariants: append-only writes, sequence-based last-write-wins ordering, tombstone handling, active-tail repair, checksum validation, hint fallback, manifest-gated merge cleanup, and write blocking after ambiguous maintenance failures.
 
-```bash
-cargo fmt --all -- --check
-cargo test --all-targets
-cargo clippy --all-targets --all-features -- -D warnings
-```
+No third-party Rust dependencies are required.
 
-The GitHub Actions workflow runs those three gates on pushes and pull requests. A successful CI run is required before considering this implementation ready to merge or release.
+## Test coverage
 
-## Test coverage authored
-
-The crate includes unit and integration tests for:
+The crate includes tests for:
 
 - CRC-32 standard check vector.
 - Basic put/get, overwrite, empty values, tombstone deletion, and sorted key listing.
@@ -43,6 +37,8 @@ The crate includes unit and integration tests for:
 - Preventing deleted keys from being resurrected by compaction.
 - Key and value size limits.
 
-## Release blockers / hardening still needed
+## Release hardening still needed
 
-Before production use, add fuzz/property tests for record and metadata parsers, fault injection around every file/rename/fsync/manifest boundary, benchmarks against a defined workload, filesystem-specific durability testing, and independent review. The implementation currently has no replication, multi-key transactions, TTL/expiry, compression, encryption, backup orchestration, or background merge scheduler. It uses Unix `flock` for process locking; non-Unix locking is explicitly unsupported.
+Passing CI confirms compilation, formatting, tests, and lint checks; it does not establish production readiness. Before production use, add fuzz/property tests for record and metadata parsers, fault injection around every file/rename/fsync/manifest boundary, benchmarks against a defined workload, filesystem-specific durability testing, and independent review.
+
+The implementation currently has no replication, multi-key transactions, TTL/expiry, compression, encryption, backup orchestration, or background merge scheduler. It uses Unix `flock` for process locking; non-Unix locking is explicitly unsupported.

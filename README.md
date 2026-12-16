@@ -104,6 +104,6 @@ examples/
 
 Apache-2.0. See `LICENSE`.
 
-## Validation status of this snapshot
+## Validation status
 
-The test suite and CI workflow are included, but this generated snapshot was not compiled in the authoring environment because `rustc`, `cargo`, `rustfmt`, and Clippy were unavailable and the Rust distribution host could not be reached. Do not treat this as a verified release until the CI workflow passes on a Rust-enabled machine. See [`VERIFICATION.md`](VERIFICATION.md) for the exact status and release gates.
+GitHub Actions on `main` has passed all configured checks: `cargo fmt --all -- --check`, `cargo test --all-targets` (16 library unit tests and 1 integration test), and `cargo clippy --all-targets --all-features -- -D warnings`. See [`VERIFICATION.md`](VERIFICATION.md) for the run link, scope, and remaining production-hardening work.
