@@ -224,10 +224,7 @@ pub(crate) fn validate_pointer(
     }
     let mut key = vec![0_u8; key_len];
     file.read_exact(&mut key)?;
-    if key != expected_key {
-        return Ok(false);
-    }
-    Ok(true)
+    Ok(key == expected_key)
 }
 
 #[allow(dead_code)]
