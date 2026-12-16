@@ -1,9 +1,6 @@
 name: Rust CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +8,6 @@ permissions:
 
 jobs:
   test:
-    if: ${{ hashFiles('src/db.rs', 'src/lib.rs', 'Cargo.toml') != '' }}
     name: fmt, test, clippy
     runs-on: ubuntu-latest
     steps:

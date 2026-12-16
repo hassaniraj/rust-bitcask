@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   assemble:
-    if: github.event.head_commit.message == 'chore: upload Bitcask bootstrap payload'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
