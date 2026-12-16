@@ -1,0 +1,9 @@
+/target/
+*.db/
+*.data
+*.hint
+.bitcask.lock
+.active
+.merge.manifest
+*.tmp
+.DS_Store

@@ -1,0 +1,29 @@
+[package]
+name = "rust-bitcask"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "Apache-2.0"
+description = "A Bitcask-inspired append-only embedded key-value store"
+readme = "README.md"
+keywords = ["bitcask", "key-value", "storage", "database"]
+categories = ["database-implementations", "data-structures"]
+
+[lib]
+name = "bitcask"
+path = "src/lib.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = "warn"
